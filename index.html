@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Tenis drill defteri</title>
+<meta name="claude:search" content="Tenis antrenörü için Türkçe drill uygulaması. 4 yaştan performansa kadar 136 drill, 3D resimli; yaşa ve konuya göre süzme, favori, ders planı kurma, süre sayacı, 25 haftalık minik tenis programı ve ralli kaydı. Mavi kort, sarı top renkli. Tennis drill library, lesson planner, coach notebook.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#103c6c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tenis drill"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="icon" href="ikon-192.png"><link rel="stylesheet" href="yazi.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1826);--ink:light-dark(#0c2238,#e9f1f8);--soft:light-dark(#4c6176,#a9bccf);--line:light-dark(#d3dee8,#27405a);--court:light-dark(#1c5a9c,#1a4c84);--deep:light-dark(#103c6c,#081e36);--ball:#dcf03c;--tint:light-dark(#e6f0f9,#12293f);--bad:light-dark(#b3261e,#ff9d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}h1{font-size:25px}h2{font-size:32px}h3{font-size:22px}p{margin:0}
+.w{max-width:1100px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;cursor:pointer}
+.pri{background:var(--ball);border-color:var(--ball);color:#0c2238}input,select,textarea{width:100%;min-height:46px;padding:8px 12px;border:1.5px solid light-dark(#8297ab,#48647f);border-radius:8px;background:var(--bg)}
+label{display:grid;gap:4px;font-weight:600}label>*{font-weight:400}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}
+img{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#5fbf9a}:focus-visible{outline:3px solid light-dark(#0c2238,#dcf03c);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 0 14px}header .row{justify-content:space-between}
+#bar{background:var(--court);color:#fff;padding-block:14px}#bar .in{display:grid;grid-template-columns:1fr 1fr;gap:10px}#bar input,#bar select{border-color:transparent;background:light-dark(#fff,#0b1826);color:var(--ink)}#q{grid-column:1/-1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.chips button{flex:none;border-color:#ffffff80;background:none;color:#fff;border-radius:24px}.chips button[aria-pressed=true]{background:var(--ball);border-color:var(--ball);color:#0c2238}
+#ipucu{background:var(--ball);color:#0c2238;padding-block:10px;font-weight:600}
+@media(min-width:760px){#bar .in{grid-template-columns:2fr 1fr 1fr}#q{grid-column:auto}}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-block:14px}
+.card{all:unset;cursor:pointer;display:block;border-radius:12px;overflow:hidden;background:var(--tint)}.card:focus-visible{outline:3px solid var(--court)}.card div{padding:11px 14px 14px}.card h3{margin-bottom:3px}
+.pg{padding-block:22px 30px}
+</style>
+<header><div class="w row"><h1 id="bas">Tenis drill defteri</h1><span id="adet"></span></div></header>
+<div id="ipucu" hidden><div class="w">Ana ekrana eklemek için Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye bas.</div></div>
+<main>
+<section id="drill"><div id="bar"><div class="w"><div class="chips" id="gr" role="group" aria-label="Yaş ve seviye"></div><div class="in"><input id="q" type="search" placeholder="Drill ara" aria-label="Drill ara"><select id="k" aria-label="Konu"></select><select id="f" aria-label="Göster"><option value="">Hepsi</option><option value="fav">Favorilerim</option><option value="oz">Kendi drillerim</option></select></div></div></div>
+<div class="w"><div class="list" id="list"></div><div class="row" style="margin-bottom:26px"><button id="more" class="pri">Daha fazla göster</button><button id="yeni">Kendi drillini ekle</button></div></div></section>
+<style>
+.pl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pl img{border-radius:8px}.pl .ac{grid-column:1/-1;display:flex;gap:8px;align-items:center}.pl .ac button{padding:6px 12px}.pl .ac input{width:66px;text-align:center}.pl .ac .x{margin-left:auto}
+.pl .ad{all:unset;cursor:pointer;font-weight:600;font-size:18px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.kur{background:var(--court);color:#fff;border-radius:12px;padding:18px;margin-top:18px;display:grid;gap:12px}.kur .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kur select{background:light-dark(#fff,#0b1826);color:var(--ink);border:0}
+</style>
+<section id="ders" class="w pg" hidden><h2>Ders planın</h2><p id="top" style="font-size:19px;margin-top:4px"></p><div id="plan"></div>
+<div class="row" style="margin-top:16px"><button class="pri" id="bas2">Dersi başlat</button><button id="sakla">Planı sakla</button><button id="bos">Planı boşalt</button></div>
+<div class="kur"><h3>Hazır ders kur</h3><div class="f"><label>Grup<select id="hg"></select></label><label>Ana konu<select id="hk"></select></label><label>Süre<select id="hs"><option value="45">45 dakika</option><option value="60" selected>60 dakika</option><option value="90">90 dakika</option></select></label></div><button class="pri" id="hazir">Ders kur</button></div>
+<h3 style="margin-top:28px">Sakladığın dersler</h3><div id="kayit"></div></section>
+<style>
+#hw{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}#hw button{flex:none;width:48px;height:48px;border-radius:50%;padding:0}#hw .ok{background:var(--court);color:#fff;border-color:var(--court)}#hw [aria-current=true]{background:var(--ball);border-color:var(--ball);color:#0c2238}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:16px}
+.kid{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.kid b,.kid small{display:block;overflow-wrap:anywhere}.kid small{font-size:15px;color:var(--soft)}.st{display:flex;gap:6px}.st button{width:46px;padding:0;font-size:22px}.st input{width:60px;text-align:center;padding:4px;font-weight:600}
+</style>
+<section id="prog" class="w pg" hidden><h2>25 haftalık minik program</h2><p class="soft" id="blok" style="margin:4px 0 12px"></p><div id="hw"></div><h3 id="hkonu" style="font-size:28px"></h3><p style="font-size:19px;margin-top:4px"><b>Hedef:</b> <span id="holcu"></span></p>
+<div class="two" id="hkart"></div><button class="pri" id="hders" style="margin-top:18px">Bu haftanın 60 dakikalık dersini kur</button>
+<h3 style="margin-top:30px">Bu hafta seninle en uzun ralli</h3><div id="kids"></div><form id="ekle" class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="cad" maxlength="30" placeholder="Çocuğun adı veya lakabı" aria-label="Çocuğun adı veya lakabı" autocomplete="off"><button style="flex:none">Ekle</button></form>
+<label style="margin-top:18px">Ders notu<textarea id="hnot" rows="3"></textarea></label><button id="hbit" style="margin-top:14px"></button></section>
+<section id="yedek" class="w pg" hidden><h2>Yedek</h2><p style="margin-top:8px;max-width:62ch">Favorilerin, notların, planların ve ralli sayıların yalnız bu telefonda durur. Telefon değişirse veya uygulama silinirse kaybolur. Ayda bir yedek al.</p>
+<div class="row" style="margin-top:16px"><button class="pri" id="yal">Yedeği dosya olarak al</button><button id="ykop">Yedeği kopyala</button></div><p id="ymsg" role="status" style="margin-top:10px;font-weight:600"></p>
+<label style="margin-top:20px">Yedeği geri yükle<input type="file" id="yfile" accept=".json,application/json,text/plain"></label><label style="margin-top:12px">veya kopyaladığın yedeği yapıştır<textarea id="ytxt" rows="4"></textarea></label><button id="yyuk" style="margin-top:12px">Yapıştırılanı yükle</button>
+<h3 style="margin-top:32px">Güvenli kullanım</h3><p style="margin-top:6px;max-width:62ch">Raketle vuranlar arasında en az 3 büyük adım bırak, yerdeki topları tur aralarında toplat. Ağrısı veya sakatlığı olan sporcuya zıplama ve sert dönüş yaptırma, sağlık uzmanına yönlendir. Süre ve tekrarlar başlangıç değeridir.</p>
+<h3 style="margin-top:24px">Kaynak</h3><p style="margin-top:6px;max-width:62ch">Taktik ve çiftler drillerinin bir bölümü <a href="https://github.com/Spherely/awesome-tennis-tactics">Spherely Open Tennis Tactics Library</a>'den uyarlandı (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Yazı tipi Barlow (SIL OFL). Resimler bu uygulama için çizilmiş 3D sahnelerdir.</p></section>
+</main>
+<style>
+#tab{position:fixed;inset:auto 0 0;background:var(--deep);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}#tab button{background:none;border:0;border-top:4px solid transparent;border-radius:0;color:#fff;min-height:62px;padding:4px}#tab [aria-current=page]{border-color:var(--ball);color:var(--ball)}
+dialog{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#04101dcc}
+@media(min-width:760px){dialog{margin:auto;width:760px;height:auto;max-height:94%;border-radius:12px}}
+.dh{position:sticky;top:0;background:var(--deep);color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;z-index:2}.dh button{background:none;color:#fff;border-color:#ffffff80}
+.db{padding:18px 16px calc(30px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}.db dl{margin:0;display:grid;gap:12px}.db dt{font-weight:600;color:light-dark(#1c5a9c,#8cc4ff)}.db dd{margin:0}.say{font:700 27px/1.15 "Barlow Semi Condensed",sans-serif;background:var(--ball);color:#0c2238;padding:14px 16px;border-radius:10px}
+.im2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px}#saat{font:700 clamp(84px,26vw,150px)/1 "Barlow Semi Condensed",sans-serif;text-align:center;font-variant-numeric:tabular-nums}#saat.son{color:var(--bad)}
+</style>
+<nav id="tab"><button data-t="drill">Driller</button><button data-t="ders">Ders</button><button data-t="prog">Program</button><button data-t="yedek">Yedek</button></nav>
+<dialog id="dd" aria-labelledby="ddt"><div class="dh"><h3 id="ddt"></h3><button data-kapat>Kapat</button></div><div class="db" id="ddb"></div></dialog>
+<dialog id="dy" aria-labelledby="dyt"><div class="dh"><h3 id="dyt">Kendi drillin</h3><button data-kapat>Kapat</button></div><form class="db" id="fy"><label>Drill adı<input name="ad" required maxlength="60"></label><label>Grup<select name="g"></select></label><label>Konu<select name="k"></select></label><label>Süre (dakika)<input name="dk" type="number" min="1" max="60" value="8" required></label><label>Kurulum<textarea name="kur" rows="2"></textarea></label><label>Yapılışı<textarea name="yap" rows="4" required></textarea></label><label>Hedef<input name="hedef"></label><label>Sporcuya söylenecek cümle<input name="ip"></label><button class="pri">Kaydet</button></form></dialog>
+<dialog id="dc" aria-labelledby="dct"><div class="dh"><h3 id="dct"></h3><button data-kapat>Dersi kapat</button></div><div class="db"><div id="saat" role="timer"></div><div class="row" style="justify-content:center"><button id="cgeri">Önceki</button><button class="pri" id="cdur" style="min-width:130px"></button><button id="cileri">Sonraki</button></div><p id="csira" style="text-align:center;font-weight:600"></p><div id="cic" class="db" style="padding:0"></div></div></dialog>
+<script src="drill.js"></script><script src="app.js"></script></body></html>
